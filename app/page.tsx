@@ -1,13 +1,20 @@
 import FeaturedProducts from "@/components/landing-page/featured-products/featured-products";
 import HeroSection from "@/components/landing-page/hero-section/hero-section";
 import RecentlyLaunchedProducts from "@/components/landing-page/recently-launched-products/recently-launched-products";
+import ProductSkeleton from "@/components/products/product-skeleton";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
     <div>
       <HeroSection />
-      <FeaturedProducts />
-      <RecentlyLaunchedProducts />
+      <Suspense fallback={<ProductSkeleton />}>
+        <FeaturedProducts />
+      </Suspense>
+
+      <Suspense fallback={<ProductSkeleton />}>
+        <RecentlyLaunchedProducts />
+      </Suspense>
     </div>
   );
 }

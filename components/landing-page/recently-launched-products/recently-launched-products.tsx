@@ -1,8 +1,6 @@
 import SectionHeader from "@/components/shared/section-header";
-import React from "react";
-import ProductCard from "../../products/product-card";
-import EmptyState from "@/components/shared/empty-state";
 import { getRecentlyLaunchedProducts } from "@/lib/products/products-select";
+import RecentlyLaunchedProduct from "./recently-launched-product";
 
 const RecentlyLaunchedProducts = async () => {
   const recentlyLaunchedProducts = await getRecentlyLaunchedProducts();
@@ -16,19 +14,7 @@ const RecentlyLaunchedProducts = async () => {
             description="Discover the latest products from our community"
           />
         </div>
-        {recentlyLaunchedProducts.length > 0 ? (
-          <div className="grid grid-cols-1- md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {recentlyLaunchedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            message={
-              "No products launched in the last week. Check back soon for new launches."
-            }
-          />
-        )}
+        <RecentlyLaunchedProduct allProducts={recentlyLaunchedProducts} />
       </div>
     </section>
   );

@@ -71,7 +71,7 @@ const Footer = () => {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-border/40 pt-8 sm:flex-row">
           <p className="text-xs text-muted-foreground">
-            &copy; {currentYear} YourBrand Inc. Built with Next.js & Tailwind.
+            &copy; {currentYear} Creators Inc.
           </p>
 
           <div className="flex items-center gap-5">
